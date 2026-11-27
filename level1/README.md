@@ -13,6 +13,7 @@ A level 1 node is a complete copy of the QuantumHarmony public registry on your 
 - On Windows, use a Linux virtual machine (Hyper-V, VMware or a cloud provider). WSL2 with Docker Desktop should also work, but it has not been tested yet.
 - Outbound TCP to port 30333 of the three validators (51.79.26.123, 51.79.26.168, 209.38.225.4). No inbound port. No firewall change.
 - About 2 h 15 in all, measured on a test machine on a home connection on 12 October 2026: 1 h 04 to download the snapshot, 31 min to check it against the signed checksum, 38 min to extract it. Most of it runs on its own.
+- **After the install, the wait depends on the snapshot's age, and today it is long.** The snapshot is of 30 September 2026. On 26 and 27 November 2026 a new node took about 12 hours to catch up the 1.65 million blocks made since, and then its first finalization went through every one of those blocks while taking no new block: hours more, during which the node looks stuck. It is not broken; leave it running. `./verify.sh --status` says when it is up to date. A fresh snapshot will shorten this to minutes; it is not published yet.
 
 ## Steps
 

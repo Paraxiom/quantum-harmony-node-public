@@ -13,6 +13,7 @@ Un nœud de niveau 1 est une copie complète du registre public QuantumHarmony, 
 - Sous Windows, utilisez une machine virtuelle Linux (Hyper-V, VMware ou un fournisseur infonuagique). WSL2 avec Docker Desktop devrait aussi fonctionner, mais n'a pas encore été testé.
 - Des connexions sortantes en TCP vers le port 30333 des trois validateurs (51.79.26.123, 51.79.26.168, 209.38.225.4). Aucun port entrant. Aucune modification de pare-feu.
 - Environ 2 h 15 en tout, mesuré sur une machine d'essai avec une connexion résidentielle le 12 octobre 2026 : 1 h 04 pour télécharger l'instantané, 31 min pour le vérifier avec la somme de contrôle signée, 38 min pour l'extraire. Presque tout se fait sans vous.
+- **Après l'installation, l'attente dépend de l'âge de l'instantané, et aujourd'hui elle est longue.** L'instantané date du 30 septembre 2026. Les 26 et 27 novembre 2026, un nouveau nœud a mis environ 12 heures à rattraper les 1,65 million de blocs produits depuis, puis sa première finalisation a parcouru chacun de ces blocs sans accepter de nouveau bloc : des heures de plus, pendant lesquelles le nœud semble figé. Il n'est pas en panne ; laissez-le tourner. `./verify.sh --status` indique quand il est à jour. Un instantané récent ramènera cette attente à quelques minutes ; il n'est pas encore publié.
 
 ## Étapes
 

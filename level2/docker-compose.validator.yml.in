@@ -1,0 +1,33 @@
+# QuantumHarmony, level 2: the same node, started as a validator.
+# A template: join-validator.sh fills in the node name and the public address and writes
+# state/docker-compose.validator.yml. take-seat.sh applies it, on top of level 1's file,
+# when the network has given this node its seat:
+#
+#   docker compose -f level1/docker-compose.yml -f level2/state/docker-compose.validator.yml up -d
+#
+# What changes from level 1: the --validator flag, the peer to peer port 30333 open to
+# the internet, and the address other nodes reach this one at. What does not change:
+# the RPC stays on this machine only, with the safe methods; the validator key is in the
+# node's keystore file and never passes through the RPC.
+services:
+  node:
+    ports:
+      - "30333:30333"
+    command:
+      - "--chain=/config/chainspec.json"
+      - "--base-path=/data"
+      - "--database=paritydb"
+      - "--sync=full"
+      - "--name=@NODE_NAME@"
+      - "--validator"
+      - "--rpc-external"
+      - "--rpc-methods=safe"
+      - "--rpc-port=9944"
+      - "--port=30333"
+      - "--public-addr=/ip4/@PUBLIC_IP@/tcp/30333"
+      - "--no-mdns"
+      - "--no-telemetry"
+      - "--no-prometheus"
+      - "--bootnodes=/ip4/51.79.26.123/tcp/30333/p2p/12D3KooWMRy2PKy4Eah5Bygj25mzWNbkGVccUrgTrXdALnC31aXP"
+      - "--bootnodes=/ip4/51.79.26.168/tcp/30333/p2p/12D3KooWBu3YCQaKegjYqcigpoCMid8emDryvDo2Ld46UEySeHhe"
+      - "--bootnodes=/ip4/209.38.225.4/tcp/30333/p2p/12D3KooWSCufgHzV4fCwRijfH2k3abrpAJxTKxEvN1FDuRXA2U9x"
