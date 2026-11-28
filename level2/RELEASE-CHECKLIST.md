@@ -38,12 +38,19 @@ Checked before the seat, 27 November 2026, 16:00 Montréal, by reading the runni
 - The key file has the same shape as Alice's aura key file: same name pattern, 260 bytes, readable by root only. Bob's keystore holds one key of the same type (its size was not read).
 - The vote threshold is ceil(2N/3): 2 of 3 today, 3 of 4 once the seat is taken.
 
-What happened at the seat:
+That comparison read the start-up options of Alice and Charlie and still missed the one that failed: the template had `--rpc-external` with safe methods, which a validator refuses (Alice pairs it with unsafe methods, Charlie uses `--unsafe-rpc-external`). A dry start of the exact command line in a throwaway container would have caught it; do that before any seat.
 
-- [ ] the node restarted by itself when its key entered the set
-- [ ] it produced a block
-- [ ] its finality votes were counted by the others
-- [ ] finality did not pause longer than the rehearsal's longest pause (114 s on a Mac test network, one run)
+What happened at the seat (times UTC, 28 November; Montréal is five hours earlier, 27 November):
+
+- [x] the key entered the active set at block 3,916,800, about 03:21, as computed
+- [x] the seat service restarted the node by itself; **the validator start failed** (`--rpc-external` refused); at 03:24:45 the service put the level 1 node back and wrote `SEAT-FAILED`, as designed
+- [x] 03:27:28: option corrected by hand in the generated file, flag file moved aside, service restarted; 03:27:40 "running as a validator, healthy"
+- [x] it produced a block: first one at 3,916,899, then every fourth
+- [x] its finality votes were counted: certificates on Alice and on Bob carry 4 votes, Charlie logs 4/4
+- [x] finality kept moving throughout with three of four: in Alice's per-minute readings the finalized block stood still across one reading at most (under two minutes; not measured finer, so the 114 s of the rehearsal is neither beaten nor exceeded on record)
+- For the seven minutes without the fourth validator, one block slot in four was empty: 15 blocks a minute instead of 20.
+- Open: since the seat, finality on Alice trails the head by 5 to 20 blocks in the readings; it was 1 to 5 with three validators. To be watched over a day.
+- Also corrected after this night: `join-validator.sh` announced "it is a validator" as soon as the key was in the set, while the start was failing. It now waits for the seat service's own report.
 
 ## 5. Funding without Paraxiom
 

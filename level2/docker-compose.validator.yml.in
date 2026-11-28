@@ -20,7 +20,11 @@ services:
       - "--sync=full"
       - "--name=@NODE_NAME@"
       - "--validator"
-      - "--rpc-external"
+      # A validator refuses to start with --rpc-external (found at the first live seat,
+      # 27 November 2026). The RPC has to listen inside the container for Docker to
+      # publish it, hence the "unsafe" spelling; level 1's file still publishes it on
+      # 127.0.0.1 of this machine only, and the methods stay the safe ones.
+      - "--unsafe-rpc-external"
       - "--rpc-methods=safe"
       - "--rpc-port=9944"
       - "--port=30333"

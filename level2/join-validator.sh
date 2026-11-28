@@ -247,4 +247,15 @@ until has "4. producing and voting now:           YES"; do
     [ -f "$STATE/SEAT-FAILED" ] && die "the validator start failed and the node went back to level 1: read $STATE/take-seat.log"
     sleep 30
 done
-say; say "This node now produces and votes: it is a validator."
+# The key is in the active set. That is the network's half; the node's half is the restart
+# as a validator, which the seat service does and reports by a flag file. Judge by that.
+say; say "The network has given this node its seat. Waiting for the seat service to restart it as a validator."
+for _ in $(seq 1 40); do
+    case "$(seat_service_state)" in taken|failed) break ;; esac
+    sleep 10
+done
+case "$(seat_service_state)" in
+    taken)  say; say "This node runs as a validator. Check its own log for blocks it produces: docker logs --since 5m $CONTAINER | grep Pre-sealed" ;;
+    failed) die "the seat is given but the validator start failed, and the node went back to level 1. Until it is fixed the network runs with one validator absent: send $STATE/take-seat.log to $OPERATOR_CONTACT now." ;;
+    *)      die "the seat is given but the seat service has not reported after 7 minutes: systemctl status qh-validator-seat; log: $STATE/take-seat.log" ;;
+esac

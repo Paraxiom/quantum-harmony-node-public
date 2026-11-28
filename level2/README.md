@@ -54,6 +54,7 @@ One file in the node's keystore, inside the Docker volume, readable by root only
 ## What has been run, and what has not
 
 - 27 November 2026: steps 2 to 6 were done by hand on the live test network for a fourth validator, on a rented machine in Germany, and approved by two of the three validators. This script was then run on that same machine: it found every step done, installed the seat service and waited.
+- The seat was given that night at block 3,916,800. The seat service restarted the node by itself, the validator start failed on one start-up option (`--rpc-external`, which a validator refuses), and the service put the level 1 node back after three minutes as designed. The option was corrected by hand six minutes after the seat and the node then started as a validator: it produced its first block at 3,916,899 and the three other validators counted its votes. The template in this folder carries the corrected option; it has not yet been through a seat from the start.
 - Not yet run from start to finish on a fresh machine by someone outside Paraxiom. If you are the first, tell us what was unclear.
 - Known cost of an old snapshot: after a level 1 install, the node's first finalization goes through every block since the snapshot and it takes no new block meanwhile. With a snapshot two months old this took hours. Wait for `../level1/verify.sh --status` to report an up to date node before starting here; the script refuses to start otherwise.
 
