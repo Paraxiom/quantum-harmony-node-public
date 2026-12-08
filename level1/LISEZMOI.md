@@ -7,11 +7,11 @@ Un nœud de niveau 1 est une copie complète du registre public QuantumHarmony, 
 ## Ce qu'il vous faut
 
 - Une machine, physique ou virtuelle, **x86_64 (amd64)** : 4 vCPU, 8 Go de mémoire, disque SSD. L'image du nœud est construite pour amd64 seulement ; sur un Mac Apple Silicon ou une autre machine ARM, elle tournerait en émulation, ce qui n'a pas été testé.
-- Disque : la chaîne faisait environ 116 Go le 2 octobre 2026 et grossit d'environ 1,3 Go par jour ; prévoyez 500 Go. La première installation demande environ 240 Go libres d'un coup avec l'instantané du 30 septembre (le téléchargement, puis son extraction), et davantage avec les instantanés suivants. Avec Docker Desktop, augmentez d'abord la limite de disque (Settings > Resources) ; elle est de 64 Go par défaut.
+- Disque : le disque de chaîne d'un validateur contenait environ 261 Go le 8 décembre 2026 et a grossi d'environ 2,7 Go par jour entre le 7 et le 8 décembre ; à ce rythme, 500 Go sont pleins en trois mois environ. La première installation demande environ 240 Go libres d'un coup avec l'instantané du 30 septembre (le téléchargement, puis son extraction), et davantage avec les instantanés suivants. Avec Docker Desktop, augmentez d'abord la limite de disque (Settings > Resources) ; elle est de 64 Go par défaut.
 - Le téléchargement est l'instantané signé, environ 116 Go pour celui du 30 septembre : des heures sur une connexion résidentielle. S'il s'interrompt, relancez `./join.sh` et il reprend où il était.
 - Linux avec Docker et Docker Compose v2 (`docker compose version`). Aussi `curl`, `gpg`, `python3`.
 - Sous Windows, utilisez une machine virtuelle Linux (Hyper-V, VMware ou un fournisseur infonuagique). WSL2 avec Docker Desktop devrait aussi fonctionner, mais n'a pas encore été testé.
-- Des connexions sortantes en TCP vers le port 30333 des trois validateurs (51.79.26.123, 51.79.26.168, 209.38.225.4). Aucun port entrant. Aucune modification de pare-feu.
+- Des connexions sortantes en TCP vers le port 30333 de trois des quatre validateurs (51.79.26.123, 51.79.26.168, 209.38.225.4). Aucun port entrant. Aucune modification de pare-feu.
 - Environ 2 h 15 en tout, mesuré sur une machine d'essai avec une connexion résidentielle le 12 octobre 2026 : 1 h 04 pour télécharger l'instantané, 31 min pour le vérifier avec la somme de contrôle signée, 38 min pour l'extraire. Presque tout se fait sans vous.
 
 ## Étapes
@@ -51,7 +51,7 @@ Inscrire vos propres documents se ferait avec le rapporteur, un outil en dévelo
 
 ## État réel du réseau, octobre 2026
 
-Réseau d'essai. Trois validateurs, tous exploités par Paraxiom. La version 51 du runtime est en service depuis le 9 octobre. Un correctif de finalisation a été déployé le 22 septembre et n'a pas encore été testé de façon indépendante. Un nouveau nœud ne peut pas encore se synchroniser depuis le bloc de genèse, d'où le départ sur un instantané signé. Le transport entre validateurs est classique aujourd'hui ; le relais post-quantique n'est pas encore en service. Six divergences de chaîne sont survenues en 2026, chacune diagnostiquée. Rien de cela ne change ce qu'est un nœud de niveau 1 : une copie vérifiée, et un témoin.
+Réseau d'essai. Quatre validateurs, tous exploités par Paraxiom ; le quatrième a été admis par vote le 28 novembre 2026 (UTC). La version 59 du runtime est en service depuis le 22 novembre 2026. Un correctif de finalisation a été déployé le 22 septembre et n'a pas encore été testé de façon indépendante. Un nouveau nœud ne peut pas encore se synchroniser depuis le bloc de genèse, d'où le départ sur un instantané signé. Le transport entre validateurs est classique aujourd'hui ; le relais post-quantique n'est pas encore en service. Six divergences de chaîne sont survenues en 2026, chacune diagnostiquée. Rien de cela ne change ce qu'est un nœud de niveau 1 : une copie vérifiée, et un témoin.
 
 ## Niveau 2, plus tard
 

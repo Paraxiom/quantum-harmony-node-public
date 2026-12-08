@@ -7,11 +7,11 @@ A level 1 node is a complete copy of the QuantumHarmony public registry on your 
 ## What you need
 
 - One machine, physical or virtual, **x86_64 (amd64)**: 4 vCPU, 8 GB RAM, SSD. The node image is built for amd64 only; on an Apple Silicon Mac or another ARM machine it would run under emulation, which has not been tested.
-- Disk: the chain was about 116 GB on 2 October 2026 and grows about 1.3 GB a day; plan 500 GB. The first install needs about 240 GB free at once with the 30 September snapshot (the download, then its extraction), and more with later snapshots. On Docker Desktop, raise the disk usage limit first (Settings > Resources); the default is 64 GB.
+- Disk: a validator's chain disk held about 261 GB on 8 December 2026 and grew about 2.7 GB a day between 7 and 8 December; at that rate 500 GB is full in about three months. The first install needs about 240 GB free at once with the 30 September snapshot (the download, then its extraction), and more with later snapshots. On Docker Desktop, raise the disk usage limit first (Settings > Resources); the default is 64 GB.
 - The download is the signed snapshot, about 116 GB for the 30 September one: hours on a home connection. If it stops, run `./join.sh` again and it resumes.
 - Linux with Docker and Docker Compose v2 (`docker compose version`). Also `curl`, `gpg`, `python3`.
 - On Windows, use a Linux virtual machine (Hyper-V, VMware or a cloud provider). WSL2 with Docker Desktop should also work, but it has not been tested yet.
-- Outbound TCP to port 30333 of the three validators (51.79.26.123, 51.79.26.168, 209.38.225.4). No inbound port. No firewall change.
+- Outbound TCP to port 30333 of three of the four validators (51.79.26.123, 51.79.26.168, 209.38.225.4). No inbound port. No firewall change.
 - About 2 h 15 in all, measured on a test machine on a home connection on 12 October 2026: 1 h 04 to download the snapshot, 31 min to check it against the signed checksum, 38 min to extract it. Most of it runs on its own.
 
 ## Steps
@@ -51,7 +51,7 @@ Recording your own documents would be done with the reporter, a tool in developm
 
 ## Honest state of the network, October 2026
 
-Test network. Three validators, all operated by Paraxiom. Runtime version 51 has been live since 9 October. A finality correction was deployed on 22 September and has not yet been independently tested. A new node cannot yet synchronize from the genesis block, which is why you start from a signed snapshot. Validator to validator transport is classical today; the post quantum relay is not yet in service. Six chain divergences occurred in 2026, each diagnosed. None of this changes what a level 1 node is: a verified copy, and a witness.
+Test network. Four validators, all operated by Paraxiom; the fourth was seated by vote on 28 November 2026 (UTC). Runtime version 59 has been live since 22 November 2026. A finality correction was deployed on 22 September and has not yet been independently tested. A new node cannot yet synchronize from the genesis block, which is why you start from a signed snapshot. Validator to validator transport is classical today; the post quantum relay is not yet in service. Six chain divergences occurred in 2026, each diagnosed. None of this changes what a level 1 node is: a verified copy, and a witness.
 
 ## Level 2, later
 
