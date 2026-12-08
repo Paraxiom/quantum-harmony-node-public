@@ -12,7 +12,7 @@ A level 1 node is a complete copy of the QuantumHarmony public registry on your 
 - Linux with Docker and Docker Compose v2 (`docker compose version`). Also `curl`, `gpg`, `python3`.
 - On Windows, use a Linux virtual machine (Hyper-V, VMware or a cloud provider). WSL2 with Docker Desktop should also work, but it has not been tested yet.
 - Outbound TCP to port 30333 of three of the four validators (51.79.26.123, 51.79.26.168, 209.38.225.4). No inbound port. No firewall change.
-- About 2 h 15 in all, measured on a test machine on a home connection on 12 October 2026: 1 h 04 to download the snapshot, 31 min to check it against the signed checksum, 38 min to extract it. Most of it runs on its own.
+- About 2 h 15 in all, measured on a test machine on a home connection on 12 October 2026: 1 h 04 to download the snapshot, 31 min to check it against the signed checksum, 38 min to extract it. Most of it runs on its own. The published snapshot is still the 30 September one (checked 8 December 2026): on 26 and 27 November a node installed from it needed about 12 hours to catch up, then between one and several hours more at its first finalization, during which it imports nothing; both waits grow with the snapshot's age.
 
 ## Steps
 

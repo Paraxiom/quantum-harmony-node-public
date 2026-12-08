@@ -12,7 +12,7 @@ Un nœud de niveau 1 est une copie complète du registre public QuantumHarmony, 
 - Linux avec Docker et Docker Compose v2 (`docker compose version`). Aussi `curl`, `gpg`, `python3`.
 - Sous Windows, utilisez une machine virtuelle Linux (Hyper-V, VMware ou un fournisseur infonuagique). WSL2 avec Docker Desktop devrait aussi fonctionner, mais n'a pas encore été testé.
 - Des connexions sortantes en TCP vers le port 30333 de trois des quatre validateurs (51.79.26.123, 51.79.26.168, 209.38.225.4). Aucun port entrant. Aucune modification de pare-feu.
-- Environ 2 h 15 en tout, mesuré sur une machine d'essai avec une connexion résidentielle le 12 octobre 2026 : 1 h 04 pour télécharger l'instantané, 31 min pour le vérifier avec la somme de contrôle signée, 38 min pour l'extraire. Presque tout se fait sans vous.
+- Environ 2 h 15 en tout, mesuré sur une machine d'essai avec une connexion résidentielle le 12 octobre 2026 : 1 h 04 pour télécharger l'instantané, 31 min pour le vérifier avec la somme de contrôle signée, 38 min pour l'extraire. Presque tout se fait sans vous. L'instantané publié est toujours celui du 30 septembre (vérifié le 8 décembre 2026) : les 26 et 27 novembre, un nœud installé à partir de lui a mis environ 12 heures à rattraper la chaîne, puis entre une et plusieurs heures de plus à sa première finalisation, pendant laquelle il n'importe rien ; les deux attentes augmentent avec l'âge de l'instantané.
 
 ## Étapes
 
